@@ -36,4 +36,28 @@ public class ProposalPaymentService {
         // return frontend link
         return baseUrl + "/games/day2/propose/" + token;
     }
+
+    public String unlockWithoutPayment(String proposalId) {
+
+    Proposal proposal = repo.findById(proposalId)
+            .orElseThrow(() -> new RuntimeException("Proposal not found"));
+
+    // already unlocked? return existing link
+    if (proposal.isUnlocked() && proposal.getShareToken() != null) {
+        return baseUrl + "/games/day2/propose/" + proposal.getShareToken();
+    }
+
+    // unlock directly
+    proposal.setUnlocked(true);
+    proposal.setRazorpayPaymentId("FREE_MODE");
+
+    // generate token
+    String token = UUID.randomUUID().toString().substring(0, 10);
+    proposal.setShareToken(token);
+
+    repo.save(proposal);
+
+    return baseUrl + "/games/day2/propose/" + token;
+}
+
 }

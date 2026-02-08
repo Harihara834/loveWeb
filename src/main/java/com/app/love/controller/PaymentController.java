@@ -137,5 +137,13 @@ public Map<String, String> verifyProposalPayment(@RequestBody Map<String, String
     return Map.of("shareLink", link);
 }
 
+@PostMapping("/proposal/free-unlock/{proposalId}")
+public Map<String, String> unlockFree(@PathVariable String proposalId) {
+
+    String link = proposalPaymentService.unlockWithoutPayment(proposalId);
+
+    return Map.of("shareLink", link);
+}
+
 
 }
